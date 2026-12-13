@@ -5,7 +5,7 @@ import { Box, Button, Grid, HStack, Image, Text, useColorModeValue, VStack,} fro
 interface IRoomProps {
     imgUrl: string;
     name: string;
-    rating: number;
+    rating: number | string;
     city: string;
     country: string;
     price: number;
@@ -25,7 +25,9 @@ export default function Room({
     <VStack alignItems={"flex-start"}>
       <Box position="relative" overflow={"hidden"} mb={3} rounded="2xl">
         <Image
+          w="100%"
           minH="280"
+          objectFit="cover"
           src={imgUrl}
         />
         <Button

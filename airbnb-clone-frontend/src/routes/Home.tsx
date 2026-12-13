@@ -1,6 +1,7 @@
-import { Box, Grid, HStack, Skeleton, SkeletonText } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
+import { Grid, Text } from "@chakra-ui/react";
 import Room from "../components/Room";
+import { useQuery } from "@tanstack/react-query";
+import { getRooms } from "../api";
 import RoomSkeleton from "../components/RoomSkeleton";
 
 interface IPhoto {
@@ -20,17 +21,7 @@ interface IRoom {
 }
 
 export default function Home() {
-    const [isLoading, setIsLoading] = useState(true);
-    const [rooms, setRooms] = useState<IRoom[]>([]);
-    const fetchRooms = async () => {
-        const response = await fetch("/api/rooms");
-        const json = await response.json();
-        setRooms(json);
-        setIsLoading(false);
-    };
-    useEffect(() => {
-        fetchRooms();
-    }, []);
+    const { isLoading, isError, data, error } = useQuery<IRoom[]>({queryKey: ["rooms"],queryFn: getRooms,});
     return (
     <Grid
       mt={10}
@@ -60,9 +51,10 @@ export default function Home() {
         <RoomSkeleton />
       </>
     ) : null}
-    {rooms.map((room) => (
+    {isError && <Text>Error: {error.message}</Text>}
+    {data?.map((room, idx) => (
       <Room
-        imgUrl={room.photos[0]?.file}
+        imgUrl={`https://picsum.photos/450/${450 + idx}`}
         name={room.name}
         rating={room.rating}
         city={room.city}
