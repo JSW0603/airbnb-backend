@@ -1,3 +1,4 @@
+import type { QueryFunctionContext } from "@tanstack/react-query"
 import axios from "axios";
 
 const instance = axios.create({
@@ -5,6 +6,14 @@ const instance = axios.create({
     });
 
 export const getRooms = async () => 
-    instance.get("/rooms/").then((response) => 
-    response.data);
-    
+    instance.get("/rooms/").then((response) => response.data);
+
+export const getRoom = (queryKey: QueryFunctionContext) => {
+    const roomPk = queryKey.queryKey[1];
+
+    console.log("Requested room PK:", roomPk);
+
+    return instance
+        .get(`/rooms/${roomPk}`)
+        .then(response => response.data);
+};
