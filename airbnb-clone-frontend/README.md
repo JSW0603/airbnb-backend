@@ -1,4 +1,3 @@
-```markdown
 # Airbnb Clone Frontend
 
 React + TypeScript frontend for the Airbnb-style backend API in this repository.
@@ -19,4 +18,3 @@ npm run dev
 
 Runs at http://localhost:5173. The Django backend must be running at
 http://127.0.0.1:8000 (see the root README).
-```

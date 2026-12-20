@@ -64,7 +64,6 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-```markdown
 ### Frontend
 
 Prerequisites: Node.js 18+
@@ -77,7 +76,6 @@ npm run dev
 
 The frontend runs at http://localhost:5173 and talks to the Django API
 at http://127.0.0.1:8000 (CORS is configured with django-cors-headers).
-```
 
 Then open http://127.0.0.1:8000/admin/ or try the API at http://127.0.0.1:8000/api/v1/.
 
