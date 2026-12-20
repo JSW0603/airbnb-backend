@@ -221,3 +221,4 @@ __marimo__/
 
 # Environment variables
 .env
+node_modules/

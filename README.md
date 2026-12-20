@@ -9,7 +9,7 @@ REST API backend for an Airbnb-style accommodation platform, built with Django a
 - **Django REST Framework** 3.17 (class-based `APIView`s)
 - **Poetry** for dependency management
 - **SQLite** (dev) — PostgreSQL planned
-- *React* (Vite) + *Chakra UI* + *React Query* — frontend in progress
+- **React 18** + **TypeScript** (Vite) + **Chakra UI** + **TanStack Query (React Query)** + **Axios** + **React Router** — login modal, rooming list, room detail with reviews
 
 ## Features
 
@@ -39,6 +39,7 @@ REST API backend for an Airbnb-style accommodation platform, built with Django a
 ├── categories/      # Listing categories
 ├── directmessage/   # Host-guest messaging
 ├── common/          # Shared base models
+├── airbnb-clone-frontend/   # React + TypeScript frontend (Vite)
 └── manage.py
 ```
 
@@ -61,6 +62,21 @@ python manage.py createsuperuser
 
 # 5. Run the server
 python manage.py runserver
+```
+
+```markdown
+### Frontend
+
+Prerequisites: Node.js 18+
+
+```bash
+cd airbnb-clone-frontend
+npm install
+npm run dev
+```
+
+The frontend runs at http://localhost:5173 and talks to the Django API
+at http://127.0.0.1:8000 (CORS is configured with django-cors-headers).
 ```
 
 Then open http://127.0.0.1:8000/admin/ or try the API at http://127.0.0.1:8000/api/v1/.
@@ -90,7 +106,7 @@ poetry run pytest experiences/ -v
 - [ ] JWT authentication with djangorestframework-simplejwt
 - [ ] PostgreSQL + Docker setup
 - [ ] API documentation (drf-spectacular)
-- [ ] React frontend (login + experience listings)
+- [X] React frontend (login modal, room listing, room detail with reviews)
 
 ## License
 
