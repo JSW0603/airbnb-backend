@@ -17,3 +17,11 @@ export const getRoom = (queryKey: QueryFunctionContext) => {
         .get(`/rooms/${roomPk}`)
         .then(response => response.data);
 };
+
+export const getRoomReviews = (queryKey: QueryFunctionContext) => {
+    const roomPk = queryKey.queryKey[1];
+
+    return instance
+        .get(`/rooms/${roomPk}/reviews`)
+        .then(response => response.data);
+};

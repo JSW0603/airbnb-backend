@@ -14,7 +14,7 @@ export interface IRoomList {
     is_owner: boolean;
     photos: IRoomPhotoPhoto[];
 }
-    
+
 export interface IRoomOwner {
     name: string;
     avatar: string;
@@ -44,4 +44,10 @@ export interface IRoomDetail extends IRoomList {
     photos: IRoomPhotoPhoto[];
     amenities: IAmenity[];
     owner: IRoomOwner;
+}
+
+export interface IReview {
+  payload: string;
+  rating: number;
+  user: IRoomOwner;
 }
