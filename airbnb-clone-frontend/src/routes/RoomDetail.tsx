@@ -20,6 +20,10 @@ export default function RoomDetail() {
         queryFn: getRoomReviews,
         enabled: Boolean(roomPk),
     });
+    const ownerName =
+        data?.owner.name?.trim() ||
+        data?.owner.username ||
+        "Host";
     console.log(data);
     console.log("Reviews:", reviewsData);
 
@@ -31,8 +35,8 @@ export default function RoomDetail() {
             base:10, lg:40
             }}
         >
-            <Skeleton height={"43px"} width={"30%"} isLoaded={!isLoading}>
-                <Heading color={headingColor}>{data?.name}</Heading>
+            <Skeleton height={"43px"} width={"100%"} maxWidth={"100%"} isLoaded={!isLoading}>
+                <Heading color={headingColor}  whiteSpace={"normal"}>{data?.name}</Heading>
             </Skeleton>
             <Grid
                 mt={8}
@@ -40,7 +44,7 @@ export default function RoomDetail() {
                 overflow={"hidden"}
                 gap={3}
                 height={"60vh"}
-                templateRows={"1fr 1fr)"}
+                templateRows={"1fr 1fr"}
                 templateColumns={"repeat(4, 1fr)"}
             >
                 {[0, 1, 2, 3, 4].map((idx) => (
@@ -65,7 +69,7 @@ export default function RoomDetail() {
                 <VStack alignItems={"flex-start"}>
                     <Skeleton isLoaded={!isLoading} height={"30px"}>
                         <Heading color={headingColor} fontSize={"2xl"}>
-                        House hosted by {data?.owner.name}
+                        House hosted by {ownerName}
                         </Heading>
                     </Skeleton>
                     <Skeleton isLoaded={!isLoading} height={"30px"}>
@@ -80,7 +84,7 @@ export default function RoomDetail() {
                         </HStack>
                     </Skeleton>
                 </VStack>
-                <Avatar name={data?.owner.name} size={"lg"} src={data?.owner.avatar} />
+                <Avatar name={ownerName} size={"lg"} src={data?.owner.avatar} />
             </HStack>
             <Box mt={10}>
                 <Heading color={headingColor} mb={4} fontSize={"2xl"}>
@@ -98,7 +102,10 @@ export default function RoomDetail() {
                             <VStack alignItems={"flex-start"} key={index}>
                                 <HStack>
                                     <Avatar
-                                        name={review.user.name}
+                                        name={review.user.name?.trim() ||
+                                            review.user.username ||
+                                            "User"
+                                        }
                                         src={review.user.avatar}
                                         size="md"
                                     />

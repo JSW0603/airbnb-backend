@@ -16,7 +16,7 @@ export default function SocialLogin() {
         <Button w="100%" leftIcon={<SiGmail />} colorScheme={"pink"}>
           Continue with Gmail
         </Button>
-        <Button w="100%" leftIcon={<FaGithub />} colorScheme={"gray"}>
+        <Button as="a" href="https://github.com/login/oauth/authorize?client_id=your_client_id=Ov23lieiMwtPBYGy3816" w="100%" leftIcon={<FaGithub />} colorScheme={"gray"}>
           Continue with Github
         </Button>
         <Button w="100%" leftIcon={<FaComment />} colorScheme={"yellow"}>
